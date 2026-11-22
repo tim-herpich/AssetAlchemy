@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 from streamlit.testing.v1 import AppTest
 
+APP_PATH = Path(__file__).resolve().parents[1] / "app.py"
 PAGES = ["overview", "performance", "positions", "allocation", "risk", "rolling", "transactions", "data_quality", "settings"]
 
 
@@ -28,7 +31,7 @@ def _page_script(page: str) -> None:
 
 
 def test_app_starts_on_home_page():
-    at = AppTest.from_file("app.py", default_timeout=90)
+    at = AppTest.from_file(APP_PATH, default_timeout=90)
     at.run()
     assert not at.exception, at.exception
     text = " ".join(m.value for m in at.markdown)
@@ -38,7 +41,7 @@ def test_app_starts_on_home_page():
 
 
 def test_explore_demo_button_analyzes_portfolio():
-    at = AppTest.from_file("app.py", default_timeout=120)
+    at = AppTest.from_file(APP_PATH, default_timeout=120)
     at.run()
     next(b for b in at.button if b.key == "home-demo").click().run()
     assert not at.exception, at.exception

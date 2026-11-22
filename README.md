@@ -8,11 +8,13 @@ Everything runs locally. No market-data APIs, no cloud services, usage statistic
 
 ## Installation
 
-Python 3.12+.
+Python 3.12+ and Streamlit 1.56+ (required for the app's selection controls).
 
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+Rerun this command in an existing environment to update any dependencies below the required versions.
 
 > `starlette<1.8` is pinned on purpose: Starlette 1.8+ breaks file downloads in Streamlit 1.58
 > (its gzip middleware sends the response body before the headers → HTTP 500).
@@ -146,7 +148,13 @@ from the test run.
 ## Running tests
 
 ```bash
-pytest                 # 118 tests incl. Streamlit AppTest of every page, coverage gate 75%
+python -m pytest       # Full suite, including Streamlit AppTest of every page; coverage gate 75%
+```
+
+To run just the app tests without applying the whole-package coverage gate:
+
+```bash
+python -m pytest tests/test_app.py -v --no-cov
 ```
 
 Numerical tests use hand-computed values: average-cost and FIFO P&L, TWR with flows, Excel's documented

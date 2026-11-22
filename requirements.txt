@@ -1,5 +1,6 @@
 # App/runtime dependencies
-streamlit>=1.50
+# required=True on segmented controls and pills was added in Streamlit 1.56.
+streamlit>=1.56
 # Starlette >=1.8 breaks Streamlit 1.58 file downloads (gzip middleware sends body before headers).
 starlette<1.8
 pandas>=2.2

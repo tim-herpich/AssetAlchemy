@@ -1,11 +1,14 @@
 # App/runtime dependencies
-streamlit
-pandas
-numpy
-plotly
-openpyxl
-scipy
+streamlit>=1.50
+# Starlette >=1.8 breaks Streamlit 1.58 file downloads (gzip middleware sends body before headers).
+starlette<1.8
+pandas>=2.2
+numpy>=2.0
+scipy>=1.13
+plotly>=6.0
+openpyxl>=3.1
+pydantic>=2.7
 
 # Developer/test dependencies
-pytest
-pytest-cov
+pytest>=8
+pytest-cov>=5

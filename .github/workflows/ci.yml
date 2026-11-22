@@ -9,8 +9,6 @@ on:
 jobs:
   build-test:
     runs-on: ubuntu-latest
-    env:
-      PYTHONPATH: src
 
     steps:
       - name: Checkout
@@ -29,8 +27,8 @@ jobs:
 
       - name: Build
         run: |
-          python -m compileall app.py src
-          python -c "import portfolio_analytics; print('Import OK')"
+          python -m compileall -q app.py assetalchemy
+          python -c "import assetalchemy; print('Import OK')"
 
       - name: Test
         run: |

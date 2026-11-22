@@ -1,15 +1,40 @@
+"""AssetAlchemy — run with:  streamlit run app.py"""
+
 from __future__ import annotations
 
-import os
-import sys
+import streamlit as st
 
+from assetalchemy.pages import allocation, data_quality, overview, performance, positions, risk, rolling, settings, transactions, welcome
+from assetalchemy.ui import nav, sidebar, state, theme
 
-ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
-SRC_DIR = os.path.join(ROOT_DIR, "src")
-if SRC_DIR not in sys.path:
-    sys.path.insert(0, SRC_DIR)
+st.set_page_config(page_title="AssetAlchemy", page_icon="static/logo-mark.svg", layout="wide", initial_sidebar_state="expanded")
+state.init()
+theme.inject_css()
+st.logo("static/logo.svg", icon_image="static/logo-mark.svg", size="large")
 
-from portfolio_analytics.ui.app import render_app
+pages = {
+    "welcome": st.Page(welcome.render, title="Home", icon=":material/home:", url_path="home", default=True),
+    "overview": st.Page(overview.render, title="Overview", icon=":material/space_dashboard:", url_path="overview"),
+    "performance": st.Page(performance.render, title="Performance", icon=":material/show_chart:", url_path="performance"),
+    "positions": st.Page(positions.render, title="Positions", icon=":material/account_balance_wallet:", url_path="positions"),
+    "allocation": st.Page(allocation.render, title="Allocation", icon=":material/donut_large:", url_path="allocation"),
+    "risk": st.Page(risk.render, title="Risk", icon=":material/shield:", url_path="risk"),
+    "rolling": st.Page(rolling.render, title="Rolling & Multiannual", icon=":material/timeline:", url_path="rolling"),
+    "transactions": st.Page(transactions.render, title="Transactions", icon=":material/receipt_long:", url_path="transactions"),
+    "data_quality": st.Page(data_quality.render, title="Data Quality", icon=":material/fact_check:", url_path="data-quality"),
+    "data": st.Page(settings.render, title="Data & Settings", icon=":material/tune:", url_path="data"),
+}
+nav.register(pages)
 
-
-render_app()
+page = st.navigation(
+    {
+        "": [pages["welcome"]],
+        "Portfolio": [pages[k] for k in ("overview", "performance", "positions", "allocation", "risk", "rolling")],
+        "Activity": [pages["transactions"]],
+        "Data": [pages["data_quality"], pages["data"]],
+    },
+    position="sidebar",
+)
+sidebar.render()
+state.show_flash()
+page.run()

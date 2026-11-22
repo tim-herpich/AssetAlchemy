@@ -10,7 +10,7 @@
         {
             "label": "Build",
             "type": "shell",
-            "command": "python -m compileall app.py src",
+            "command": "python -m compileall -q app.py assetalchemy",
             "group": "build",
             "problemMatcher": []
         },

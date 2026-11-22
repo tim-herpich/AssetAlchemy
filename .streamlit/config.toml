@@ -1,10 +1,79 @@
 [server]
 port = 8501
+# Local-first: only this machine can reach the app (override with --server.address 0.0.0.0 for Docker).
+address = "localhost"
+enableStaticServing = true
+maxUploadSize = 200
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "full"
 
 [theme]
-base = "light"
-primaryColor = "#e76f51"
-backgroundColor = "#f4efe6"
-secondaryBackgroundColor = "#efe7d8"
-textColor = "#14213d"
-font = "sans serif"
+font = "Inter, 'Segoe UI', system-ui, sans-serif"
+headingFont = "Inter, 'Segoe UI', system-ui, sans-serif"
+codeFont = "'Cascadia Mono', Consolas, monospace"
+baseFontSize = 14
+baseFontWeight = 400
+headingFontSizes = ["1.85rem", "1.35rem", "1.08rem", "0.95rem", "0.85rem", "0.78rem"]
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+metricValueFontSize = "1.55rem"
+metricValueFontWeight = 600
+baseRadius = "0.65rem"
+buttonRadius = "0.55rem"
+showSidebarBorder = true
+showWidgetBorder = true
+chartCategoricalColors = ["#14917F", "#4A78B5", "#D08F2E", "#9468B0", "#6E9F5E", "#C8603F", "#5D8AA8", "#B5965C", "#3AA6B9", "#B0688E"]
+chartDivergingColors = ["#8F3A22", "#B5543C", "#D27A60", "#E8B3A0", "#F1DCD3", "#CDE8E3", "#8FCFC4", "#4DB3A2", "#14917F", "#0B5E54"]
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/InterVariable.woff2"
+weight = "100 900"
+style = "normal"
+
+[theme.light]
+primaryColor = "#0F766E"
+backgroundColor = "#F6F6F3"
+secondaryBackgroundColor = "#ECEDEA"
+textColor = "#1B2327"
+borderColor = "#DDE0DC"
+dataframeBorderColor = "#E4E6E2"
+dataframeHeaderBackgroundColor = "#F0F1EE"
+linkColor = "#0F766E"
+greenColor = "#0F8A6B"
+redColor = "#C2522E"
+blueColor = "#3B6EA8"
+orangeColor = "#C38B2B"
+violetColor = "#8A5A9E"
+grayColor = "#6B7378"
+
+[theme.light.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F4F1"
+borderColor = "#E4E6E2"
+
+[theme.dark]
+primaryColor = "#2DB3A3"
+backgroundColor = "#0E1316"
+secondaryBackgroundColor = "#182024"
+textColor = "#E4E8E7"
+borderColor = "#263137"
+dataframeBorderColor = "#232D32"
+dataframeHeaderBackgroundColor = "#151C20"
+linkColor = "#5CCFC0"
+greenColor = "#3CC4A6"
+redColor = "#E27A5A"
+blueColor = "#79A6DC"
+orangeColor = "#E0AE52"
+violetColor = "#B48AC6"
+grayColor = "#98A2A6"
+
+[theme.dark.sidebar]
+backgroundColor = "#11171A"
+secondaryBackgroundColor = "#1A2226"
+borderColor = "#222C31"

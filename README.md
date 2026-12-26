@@ -190,3 +190,10 @@ memoized per analysis and shared across pages.
 * The return of new money on a purchase day is measured from execution price to close (start-of-day
   inflow convention); large same-day flows relative to the portfolio slightly shift daily TWR.
 * Importing very large Excel workbooks is bounded by openpyxl's read speed (CSV is faster).
+
+## License
+
+© Tim Herpich. All rights reserved. This repository is public only so that the application can run in the
+cloud. Any use of the source code and any commercial use of the application require prior written permission.
+
+The bundled Inter font is covered by its own license, see `static/fonts/Inter-LICENSE.txt`.
